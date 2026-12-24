@@ -28,6 +28,16 @@ class LauncherActivity : AppCompatActivity() {
         val targetUrl = HubLauncher.resolveTargetUrl(this, intent.getStringExtra(HubSettings.EXTRA_START_URL))
             ?: UrlRules.buildStartUrl(origin, StartModule.DASHBOARD.path)
 
+        if (settings.displayEngine == DisplayEngine.NATIVE_WEBVIEW) {
+            startActivity(
+                Intent(this, HubWebViewActivity::class.java)
+                    .putExtra(HubSettings.EXTRA_START_URL, targetUrl)
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            )
+            finish()
+            return
+        }
+
         val colorParams = CustomTabColorSchemeParams.Builder()
             .setToolbarColor(ContextCompat.getColor(this, R.color.colorPrimary))
             .build()
