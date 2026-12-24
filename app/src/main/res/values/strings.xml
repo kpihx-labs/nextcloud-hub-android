@@ -77,10 +77,15 @@
     <string name="davx5_steps">1. Install DAVx5 from F-Droid.\n2. Open DAVx5 and add an account with CalDAV &amp; CardDAV.\n3. Use your Nextcloud server URL and app-password credentials.\n4. Select the calendars and address books to sync.</string>
     <string name="davx5_install">Install DAVx5 from F-Droid</string>
 
-    <!-- Appearance -->
+    <!-- Appearance & Browser -->
     <string name="appearance_title">Appearance</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="browser_title">Preferred TWA browser</string>
+    <string name="browser_subtitle">Chrome provides the fullest Trusted Web Activity and WebPush delegation support.</string>
+    <string name="browser_chrome">Chrome</string>
+    <string name="browser_edge">Edge</string>
+    <string name="browser_system">System</string>
     <string name="shortcuts_hint">Long-press the app icon for Dashboard, Mail, Calendar, Files, and Settings. Settings always reopens this screen.</string>
 </resources>

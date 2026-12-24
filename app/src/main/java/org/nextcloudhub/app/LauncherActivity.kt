@@ -41,7 +41,11 @@ class LauncherActivity : AppCompatActivity() {
             .setColorScheme(CustomTabsIntent.COLOR_SCHEME_SYSTEM)
             .setDefaultColorSchemeParams(colorParams)
 
-        TwaLauncher(this).also { twaLauncher = it }
+        val preferredPkg = settings.twaBrowser.packageName?.takeIf { pkg ->
+            runCatching { packageManager.getPackageInfo(pkg, 0) }.isSuccess
+        }
+
+        TwaLauncher(this, preferredPkg).also { twaLauncher = it }
             .launch(builder, null, null, { finish() })
     }
 

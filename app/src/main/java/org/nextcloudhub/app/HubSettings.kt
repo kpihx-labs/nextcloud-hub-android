@@ -33,6 +33,16 @@ enum class ThemeMode(val value: String, val nightMode: Int) {
     }
 }
 
+enum class TwaBrowser(val value: String, val packageName: String?) {
+    CHROME("chrome", "com.android.chrome"),
+    EDGE("edge", "com.microsoft.emmx"),
+    SYSTEM("system", null);
+
+    companion object {
+        fun from(value: String?): TwaBrowser = entries.firstOrNull { it.value == value } ?: CHROME
+    }
+}
+
 /** Persistent, server-agnostic application configuration. */
 class HubSettings private constructor(private val prefs: SharedPreferences) {
     var serverUrl: String
@@ -50,6 +60,10 @@ class HubSettings private constructor(private val prefs: SharedPreferences) {
     var themeMode: ThemeMode
         get() = ThemeMode.from(prefs.getString(KEY_THEME, ThemeMode.SYSTEM.value))
         set(value) { prefs.edit().putString(KEY_THEME, value.value).apply() }
+
+    var twaBrowser: TwaBrowser
+        get() = TwaBrowser.from(prefs.getString(KEY_BROWSER, TwaBrowser.CHROME.value))
+        set(value) { prefs.edit().putString(KEY_BROWSER, value.value).apply() }
 
     val isConfigured: Boolean
         get() = UrlRules.normalizeOrigin(serverUrl) != null
@@ -78,6 +92,7 @@ class HubSettings private constructor(private val prefs: SharedPreferences) {
         private const val KEY_MODULE = "start_module"
         private const val KEY_CUSTOM_PATH = "custom_path"
         private const val KEY_THEME = "theme_mode"
+        private const val KEY_BROWSER = "twa_browser"
 
         const val EXTRA_START_URL = "org.nextcloudhub.app.extra.START_URL"
         const val ACTION_SETTINGS = "org.nextcloudhub.app.action.SETTINGS"

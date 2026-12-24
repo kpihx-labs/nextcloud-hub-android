@@ -389,6 +389,18 @@ class SetupActivity : AppCompatActivity() {
             settings.themeMode = mode
             AppCompatDelegate.setDefaultNightMode(mode.nightMode)
         }
+
+        val browserButton = mapOf(
+            TwaBrowser.CHROME to R.id.buttonBrowserChrome,
+            TwaBrowser.EDGE to R.id.buttonBrowserEdge,
+            TwaBrowser.SYSTEM to R.id.buttonBrowserSystem
+        )
+        binding.toggleBrowser.check(browserButton.getValue(settings.twaBrowser))
+        binding.toggleBrowser.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            settings.twaBrowser = TwaBrowser.entries.firstOrNull { browserButton[it] == checkedId }
+                ?: TwaBrowser.CHROME
+        }
     }
 
     private fun copy(text: String) {
