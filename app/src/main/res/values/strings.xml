@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name">Nextcloud Hub</string>
+
+    <!-- Setup & server configuration -->
+    <string name="setup_title">Configure your Nextcloud</string>
+    <string name="setup_subtitle">Connect any HTTPS Nextcloud server. Your credentials never leave this device.</string>
+    <string name="server_url_label">Server URL</string>
+    <string name="server_url_hint">https://cloud.example.com</string>
+    <string name="server_url_helper">Enter the origin only, without a path or trailing slash.</string>
+    <string name="validate_server">Validate server</string>
+    <string name="validating">Validating…</string>
+    <string name="save_and_launch">Save &amp; launch Hub</string>
+    <string name="save_settings">Save settings</string>
+    <string name="status_ok">Nextcloud %1$s detected</string>
+    <string name="status_https_required">HTTPS is required for a Trusted Web Activity.</string>
+    <string name="status_invalid_url">Enter a valid HTTPS server address (e.g. https://cloud.example.com).</string>
+    <string name="status_no_version">/status.php did not return a Nextcloud versionString.</string>
+    <string name="status_unreachable">Could not reach /status.php: %1$s</string>
+
+    <!-- Start module -->
+    <string name="start_module_title">Default start module</string>
+    <string name="start_module_subtitle">Used when opening the app or the Dashboard shortcut.</string>
+    <string name="module_dashboard">Dashboard</string>
+    <string name="module_mail">Mail</string>
+    <string name="module_calendar">Calendar</string>
+    <string name="module_files">Files</string>
+    <string name="module_talk">Talk</string>
+    <string name="module_notes">Notes</string>
+    <string name="module_custom">Custom</string>
+    <string name="shortcut_settings">Settings</string>
+    <string name="custom_path_label">Custom path</string>
+    <string name="custom_path_hint">/apps/myapp/</string>
+    <string name="custom_path_helper">Must start with /. Appended to your server URL.</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">Prerequisites &amp; server diagnostics</string>
+    <string name="diagnostics_subtitle">Everything needed to enable frameless TWA and native notifications.</string>
+    <string name="fingerprint_label">This APK\'s SHA-256 signing certificate</string>
+    <string name="assetlinks_label">/.well-known/assetlinks.json snippet</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="verify">Verify</string>
+    <string name="verifying">Verifying…</string>
+    <string name="verified_twa">Verified — Trusted Web Activity (frameless)</string>
+    <string name="fallback_cct">Not verified — Custom Tab fallback</string>
+    <string name="verify_hint">Enter a server URL and tap Verify to check its asset links.</string>
+    <string name="verify_error_format">Invalid JSON in assetlinks.json: %1$s</string>
+    <string name="verify_error_http">HTTP %1$d while fetching assetlinks.json</string>
+    <string name="verify_error_network">Could not fetch assetlinks.json: %1$s</string>
+    <string name="verify_error_missing">No matching statement found for this package and certificate.</string>
+    <string name="verify_error_fingerprint">Package matches, but SHA-256 certificate fingerprint differs.</string>
+    <string name="verify_match_detail">Package and SHA-256 match for %1$s</string>
+
+    <string name="permission_notifications">Notifications (POST_NOTIFICATIONS)</string>
+    <string name="permission_granted">Granted</string>
+    <string name="permission_denied">Not granted</string>
+    <string name="permission_not_required">Not required on this Android version</string>
+    <string name="request_permission">Request</string>
+    <string name="battery_optimization">Doze / battery optimization</string>
+    <string name="battery_whitelisted">Exempt (whitelisted)</string>
+    <string name="battery_optimized">Optimized (may delay WebPush)</string>
+    <string name="open_battery_settings">Battery settings</string>
+    <string name="permission_toast">Notification permission granted</string>
+    <string name="battery_settings_unavailable">No battery settings screen available on this device.</string>
+
+    <!-- Prerequisites guide -->
+    <string name="prereqs_title">Server WebPush &amp; Mail prerequisites</string>
+    <string name="prereqs_body">Enable WebPush in Nextcloud so browser notifications can be delegated to this app, and enable the Mail notifier for new-message alerts.\n\n• webpush_enabled — turns on the server push backend.\n• webpush_browsers_enabled — enables WebPush for browser/service-worker clients.\n• Service-worker background patch — the service worker handling push and notificationclick events must be served over HTTPS with the right scope, must not be stripped by CSP, and must not be aggressively cached by your reverse proxy.\n• mail_notifier — enables the Mail app notifier so new mail triggers push messages.\n\nExample commands (adjust to your Nextcloud version):\n\nocc config:system:set webpush_enabled --value=true --type=boolean\nocc config:system:set webpush_browsers_enabled --value=true --type=boolean\nocc config:app:set mail mail_notifier --value=true</string>
+
+    <!-- DAVx5 -->
+    <string name="davx5_title">Calendar &amp; contacts (DAVx5)</string>
+    <string name="davx5_installed">DAVx5 is installed</string>
+    <string name="davx5_missing">DAVx5 is not installed</string>
+    <string name="davx5_configure">Configure Calendar &amp; Contacts in DAVx5</string>
+    <string name="davx5_fallback_toast">Opened DAVx5 and copied the CalDAV/CardDAV URL</string>
+    <string name="davx5_url_label">CalDAV / CardDAV endpoint</string>
+    <string name="davx5_steps">1. Install DAVx5 from F-Droid.\n2. Open DAVx5 and add an account with CalDAV &amp; CardDAV.\n3. Use your Nextcloud server URL and app-password credentials.\n4. Select the calendars and address books to sync.</string>
+    <string name="davx5_install">Install DAVx5 from F-Droid</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="shortcuts_hint">Long-press the app icon for Dashboard, Mail, Calendar, Files, and Settings. Settings always reopens this screen.</string>
+</resources>

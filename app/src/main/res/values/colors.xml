@@ -1,0 +1,34 @@
+<resources>
+    <!-- Material 3 light color roles -->
+    <color name="colorPrimary">#0B6BCB</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryContainer">#D7E8FF</color>
+    <color name="colorOnPrimaryContainer">#00254C</color>
+    <color name="colorSecondary">#3B678F</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryContainer">#DCE6F2</color>
+    <color name="colorOnSecondaryContainer">#172E43</color>
+    <color name="colorSurface">#FAFCFF</color>
+    <color name="colorOnSurface">#111827</color>
+    <color name="colorSurfaceVariant">#EEF2F7</color>
+    <color name="colorOnSurfaceVariant">#435061</color>
+    <color name="colorOutline">#74839A</color>
+    <color name="colorError">#B3261E</color>
+    <color name="colorOnError">#FFFFFF</color>
+    <color name="colorErrorContainer">#F9DEDC</color>
+    <color name="colorOnErrorContainer">#410E0B</color>
+
+    <!-- Diagnostic status colors -->
+    <color name="status_ok">#146C43</color>
+    <color name="status_ok_container">#DCFCE7</color>
+    <color name="status_on_ok_container">#0F3D26</color>
+    <color name="status_warn">#9A5B00</color>
+    <color name="status_warn_container">#FEF3C7</color>
+    <color name="status_on_warn_container">#4A2B00</color>
+    <color name="status_neutral">#475569</color>
+    <color name="status_neutral_container">#E2E8F0</color>
+    <color name="status_on_neutral_container">#1E293B</color>
+
+    <color name="icon_blue">#0B6BCB</color>
+    <color name="icon_blue_light">#3B96E8</color>
+</resources>
