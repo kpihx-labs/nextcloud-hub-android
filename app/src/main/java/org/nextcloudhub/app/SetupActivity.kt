@@ -52,9 +52,11 @@ class SetupActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        registerReceiver(
+        ContextCompat.registerReceiver(
+            this,
             pushStatusReceiver,
-            IntentFilter(RealtimePushService.ACTION_PUSH_STATUS)
+            IntentFilter(RealtimePushService.ACTION_PUSH_STATUS),
+            ContextCompat.RECEIVER_NOT_EXPORTED
         )
     }
 
