@@ -36,6 +36,7 @@ class SetupActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySetupBinding
     private lateinit var settings: HubSettings
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>
+    private lateinit var loginFlowLauncher: ActivityResultLauncher<Intent>
 
     private var fingerprint: String? = null
     private var lastValidatedOrigin: String? = null
@@ -53,6 +54,13 @@ class SetupActivity : AppCompatActivity() {
                 refreshPermissionStatus()
                 if (granted) toast(R.string.permission_toast)
             }
+        loginFlowLauncher =
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    onAccountConnected()
+                }
+                refreshAccountStatus()
+            }
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -61,6 +69,7 @@ class SetupActivity : AppCompatActivity() {
         }
 
         setupServerSection()
+        setupAccountSection()
         setupModuleSection()
         setupDiagnosticsSection()
         setupDavSection()
@@ -75,6 +84,7 @@ class SetupActivity : AppCompatActivity() {
         refreshPermissionStatus()
         refreshBatteryStatus()
         refreshDavStatus()
+        refreshAccountStatus()
     }
 
     override fun onResume() {
@@ -186,10 +196,8 @@ class SetupActivity : AppCompatActivity() {
             settings.customPath = if (UrlRules.normalizeCustomPath(path) != null) path else ""
         }
         Shortcuts.update(this)
-        startActivity(
-            Intent(this, LauncherActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        )
+        NotificationScheduler.schedule(this)
+        HubLauncher.open(this, settings.startUrl())
         finish()
     }
 
@@ -376,6 +384,21 @@ class SetupActivity : AppCompatActivity() {
             ?: UrlRules.normalizeOrigin(settings.serverUrl)
 
     private fun setupAppearanceSection() {
+        val engineButtons = mapOf(
+            DisplayEngine.NATIVE_WEBVIEW to R.id.buttonEngineNative,
+            DisplayEngine.TWA to R.id.buttonEngineTwa
+        )
+        binding.toggleDisplayEngine.check(engineButtons.getValue(settings.displayEngine))
+        binding.toggleDisplayEngine.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            settings.displayEngine =
+                DisplayEngine.entries.firstOrNull { engineButtons[it] == checkedId }
+                    ?: DisplayEngine.NATIVE_WEBVIEW
+            refreshDisplayEngineUi()
+            Shortcuts.update(this)
+        }
+        refreshDisplayEngineUi()
+
         val themeButton = mapOf(
             ThemeMode.SYSTEM to R.id.buttonThemeSystem,
             ThemeMode.LIGHT to R.id.buttonThemeLight,
@@ -403,6 +426,14 @@ class SetupActivity : AppCompatActivity() {
         }
     }
 
+    private fun refreshDisplayEngineUi() {
+        val isTwa = settings.displayEngine == DisplayEngine.TWA
+        binding.textEngineHint.setText(
+            if (isTwa) R.string.engine_twa_hint else R.string.engine_native_hint
+        )
+        binding.layoutBrowserSelector.isVisible = isTwa
+    }
+
     private fun copy(text: String) {
         if (text.isBlank() || text == "—") return
         val clipboard = ContextCompat.getSystemService(this, ClipboardManager::class.java)
@@ -411,11 +442,223 @@ class SetupActivity : AppCompatActivity() {
         toast(R.string.copied)
     }
 
+    private fun setupAccountSection() {
+        binding.buttonConnectLoginFlow.setOnClickListener { connectViaLoginFlow() }
+        binding.buttonConnectAppPassword.setOnClickListener { connectViaAppPassword() }
+        binding.buttonDisconnect.setOnClickListener {
+            AccountSession.disconnect(this)
+            binding.editAppPassword.setText("")
+            refreshAccountStatus()
+            toast(R.string.account_disconnected_toast)
+        }
+        binding.buttonTestNotification.setOnClickListener {
+            if (SecureCredentialStore.load(this) == null) {
+                toast(R.string.sync_needs_account)
+                return@setOnClickListener
+            }
+            if (!NotificationPoller.canPostNotifications(this)) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+                toast(R.string.notification_permission_needed)
+                return@setOnClickListener
+            }
+            if (NotificationPoller.postTestNotification(this)) {
+                toast(R.string.test_notification_toast)
+            }
+        }
+        binding.buttonSyncNow.setOnClickListener { checkNow() }
+
+        val syncButtons = mapOf(
+            SyncInterval.FAST to R.id.buttonSyncFast,
+            SyncInterval.STANDARD to R.id.buttonSyncStandard,
+            SyncInterval.OFF to R.id.buttonSyncOff
+        )
+        binding.toggleSync.check(syncButtons.getValue(settings.syncInterval))
+        binding.toggleSync.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            settings.syncInterval = SyncInterval.entries.firstOrNull { syncButtons[it] == checkedId }
+                ?: SyncInterval.STANDARD
+            refreshSyncHint()
+            NotificationScheduler.schedule(this)
+        }
+        refreshSyncHint()
+    }
+
+    private fun connectViaLoginFlow() {
+        if (busy) return
+        val origin = currentOriginForUi()
+        if (origin == null) {
+            showAccountResult(getString(R.string.status_invalid_url), ok = false)
+            return
+        }
+        setBusy(true)
+        binding.textAccountResult.isVisible = true
+        binding.textAccountResult.text = getString(R.string.connecting_login_flow)
+        binding.textAccountResult.setTextColor(color(R.color.status_neutral))
+
+        lifecycleScope.launch {
+            when (val outcome = withContext(Dispatchers.IO) {
+                AccountAuthManager.startLoginFlow(origin)
+            }) {
+                is LoginFlowStartOutcome.Success -> {
+                    setBusy(false)
+                    loginFlowLauncher.launch(
+                        LoginFlowActivity.intent(
+                            this@SetupActivity,
+                            outcome.start.loginUrl,
+                            outcome.start.pollEndpoint,
+                            outcome.start.token
+                        )
+                    )
+                }
+                is LoginFlowStartOutcome.Failure -> {
+                    setBusy(false)
+                    showAccountResult(
+                        getString(R.string.account_network_error, outcome.detail), ok = false
+                    )
+                }
+            }
+        }
+    }
+
+    private fun connectViaAppPassword() {
+        if (busy) return
+        val origin = currentOriginForUi()
+        val loginName = binding.editLoginName.text?.toString()?.trim().orEmpty()
+        val appPassword = binding.editAppPassword.text?.toString().orEmpty()
+        if (origin == null || loginName.isEmpty() || appPassword.isEmpty()) {
+            showAccountResult(getString(R.string.account_missing_fields), ok = false)
+            return
+        }
+        setBusy(true)
+        binding.textAccountResult.isVisible = true
+        binding.textAccountResult.text = getString(R.string.validating_credentials)
+        binding.textAccountResult.setTextColor(color(R.color.status_neutral))
+
+        lifecycleScope.launch {
+            val outcome = withContext(Dispatchers.IO) {
+                AccountAuthManager.validateCredentials(origin, loginName, appPassword)
+            }
+            setBusy(false)
+            when (outcome) {
+                CredentialCheckOutcome.Valid -> {
+                    val connected = AccountSession.connect(
+                        this@SetupActivity,
+                        AccountCredentials(
+                            origin = origin,
+                            loginName = loginName,
+                            appPassword = appPassword,
+                            server = origin
+                        )
+                    )
+                    if (connected) {
+                        binding.editAppPassword.setText("")
+                        onAccountConnected()
+                    } else {
+                        showAccountResult(
+                            getString(R.string.account_network_error, "credential_storage"),
+                            ok = false
+                        )
+                    }
+                }
+                CredentialCheckOutcome.Unauthorized -> showAccountResult(
+                    getString(R.string.account_invalid_credentials), ok = false
+                )
+                CredentialCheckOutcome.InvalidOrigin -> showAccountResult(
+                    getString(R.string.status_invalid_url), ok = false
+                )
+                is CredentialCheckOutcome.HttpError -> showAccountResult(
+                    getString(R.string.account_http_error, outcome.code), ok = false
+                )
+                is CredentialCheckOutcome.NetworkError -> showAccountResult(
+                    getString(R.string.account_network_error, outcome.detail), ok = false
+                )
+            }
+        }
+    }
+
+    private fun onAccountConnected() {
+        Shortcuts.update(this)
+        refreshAccountStatus()
+        showAccountResult(getString(R.string.account_connected_toast), ok = true)
+        toast(R.string.account_connected_toast)
+        // Establish the baseline without replaying pre-existing notifications.
+        lifecycleScope.launch(Dispatchers.IO) {
+            NotificationPoller.sync(this@SetupActivity)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            !NotificationPoller.canPostNotifications(this)
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    private fun checkNow() {
+        if (SecureCredentialStore.load(this) == null) {
+            toast(R.string.sync_needs_account)
+            return
+        }
+        if (!NotificationPoller.canPostNotifications(this)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+            showAccountResult(getString(R.string.notification_permission_needed), ok = false)
+            return
+        }
+        toast(R.string.sync_checking)
+        lifecycleScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                NotificationPoller.sync(this@SetupActivity)
+            }
+            when (result) {
+                is SyncResult.Success -> showAccountResult(
+                    getString(R.string.sync_result, result.posted), ok = true
+                )
+                SyncResult.NotConnected -> showAccountResult(
+                    getString(R.string.sync_needs_account), ok = false
+                )
+                is SyncResult.Error -> showAccountResult(
+                    getString(R.string.account_network_error, result.detail), ok = false
+                )
+            }
+        }
+    }
+
+    private fun refreshAccountStatus() {
+        val account = SecureCredentialStore.load(this)
+        binding.textAccountStatus.text = if (account == null) {
+            getString(R.string.account_not_connected)
+        } else {
+            getString(R.string.account_connected_as, account.loginName, account.server)
+        }
+        val connected = account != null
+        binding.buttonDisconnect.isVisible = connected
+        binding.buttonTestNotification.isVisible = connected
+        binding.buttonConnectLoginFlow.isVisible = !connected
+    }
+
+    private fun refreshSyncHint() {
+        binding.textSyncHint.setText(
+            if (settings.syncInterval == SyncInterval.FAST) R.string.sync_fast_hint else R.string.sync_title
+        )
+        binding.textSyncHint.isVisible = settings.syncInterval == SyncInterval.FAST
+    }
+
+    private fun showAccountResult(message: String, ok: Boolean) {
+        binding.textAccountResult.isVisible = true
+        binding.textAccountResult.text = message
+        binding.textAccountResult.setTextColor(color(if (ok) R.color.status_ok else R.color.status_warn))
+    }
+
     private fun setBusy(value: Boolean) {
         busy = value
         binding.buttonValidate.isEnabled = !value
         binding.buttonSave.isEnabled = !value
         binding.buttonVerify.isEnabled = !value
+        binding.buttonConnectLoginFlow.isEnabled = !value
+        binding.buttonConnectAppPassword.isEnabled = !value
+        binding.buttonSyncNow.isEnabled = !value
     }
 
     private fun color(resId: Int): Int = ContextCompat.getColor(this, resId)

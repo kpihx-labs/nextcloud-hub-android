@@ -43,6 +43,27 @@ enum class TwaBrowser(val value: String, val packageName: String?) {
     }
 }
 
+enum class DisplayEngine(val value: String) {
+    NATIVE_WEBVIEW("native_webview"),
+    TWA("twa");
+
+    companion object {
+        fun from(value: String?): DisplayEngine =
+            entries.firstOrNull { it.value == value } ?: NATIVE_WEBVIEW
+    }
+}
+
+enum class SyncInterval(val value: String, val minutes: Long) {
+    FAST("fast", 1),
+    STANDARD("standard", 15),
+    OFF("off", 0);
+
+    companion object {
+        fun from(value: String?): SyncInterval =
+            entries.firstOrNull { it.value == value } ?: STANDARD
+    }
+}
+
 /** Persistent, server-agnostic application configuration. */
 class HubSettings private constructor(private val prefs: SharedPreferences) {
     var serverUrl: String
@@ -64,6 +85,14 @@ class HubSettings private constructor(private val prefs: SharedPreferences) {
     var twaBrowser: TwaBrowser
         get() = TwaBrowser.from(prefs.getString(KEY_BROWSER, TwaBrowser.CHROME.value))
         set(value) { prefs.edit().putString(KEY_BROWSER, value.value).apply() }
+
+    var displayEngine: DisplayEngine
+        get() = DisplayEngine.from(prefs.getString(KEY_DISPLAY_ENGINE, DisplayEngine.NATIVE_WEBVIEW.value))
+        set(value) { prefs.edit().putString(KEY_DISPLAY_ENGINE, value.value).apply() }
+
+    var syncInterval: SyncInterval
+        get() = SyncInterval.from(prefs.getString(KEY_SYNC_INTERVAL, SyncInterval.STANDARD.value))
+        set(value) { prefs.edit().putString(KEY_SYNC_INTERVAL, value.value).apply() }
 
     val isConfigured: Boolean
         get() = UrlRules.normalizeOrigin(serverUrl) != null
@@ -93,9 +122,16 @@ class HubSettings private constructor(private val prefs: SharedPreferences) {
         private const val KEY_CUSTOM_PATH = "custom_path"
         private const val KEY_THEME = "theme_mode"
         private const val KEY_BROWSER = "twa_browser"
+        private const val KEY_DISPLAY_ENGINE = "display_engine"
+        private const val KEY_SYNC_INTERVAL = "sync_interval"
 
         const val EXTRA_START_URL = "org.nextcloudhub.app.extra.START_URL"
         const val ACTION_SETTINGS = "org.nextcloudhub.app.action.SETTINGS"
+        const val ACTION_MARK_AS_READ = "org.nextcloudhub.app.action.MARK_AS_READ"
+        const val ACTION_FAST_SYNC = "org.nextcloudhub.app.action.FAST_SYNC"
+        const val EXTRA_NOTIFICATION_ID = "org.nextcloudhub.app.extra.NOTIFICATION_ID"
+        const val EXTRA_NATIVE_NOTIFICATION_ID = "org.nextcloudhub.app.extra.NATIVE_NOTIFICATION_ID"
+        const val EXTRA_NOTIFICATION_TAG = "org.nextcloudhub.app.extra.NOTIFICATION_TAG"
 
         fun from(context: Context): HubSettings = HubSettings(
             context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)

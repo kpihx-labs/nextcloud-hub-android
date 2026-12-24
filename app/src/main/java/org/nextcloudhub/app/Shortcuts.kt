@@ -27,10 +27,8 @@ object Shortcuts {
         iconRes: Int
     ): ShortcutInfoCompat {
         val url = UrlRules.buildStartUrl(origin, module.path)
-        val intent = Intent(context, LauncherActivity::class.java).apply {
+        val intent = HubLauncher.shortcutIntent(context, url).apply {
             action = Intent.ACTION_VIEW
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            putExtra(HubSettings.EXTRA_START_URL, url)
         }
         return ShortcutInfoCompat.Builder(context, module.id)
             .setShortLabel(context.getString(module.labelRes))

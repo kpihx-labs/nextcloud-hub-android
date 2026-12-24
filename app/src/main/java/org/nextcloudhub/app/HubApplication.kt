@@ -7,5 +7,8 @@ class HubApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         AppCompatDelegate.setDefaultNightMode(HubSettings.from(this).themeMode.nightMode)
+        NotificationPoller.createChannels(this)
+        NotificationScheduler.schedule(this)
+        Shortcuts.update(this)
     }
 }

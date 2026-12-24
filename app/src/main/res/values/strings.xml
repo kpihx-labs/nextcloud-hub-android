@@ -88,4 +88,71 @@
     <string name="browser_edge">Edge</string>
     <string name="browser_system">System</string>
     <string name="shortcuts_hint">Long-press the app icon for Dashboard, Mail, Calendar, Files, and Settings. Settings always reopens this screen.</string>
+
+    <!-- Native notification channels & actions -->
+    <string name="channel_mail">Mail</string>
+    <string name="channel_mail_desc">New mail messages from your Nextcloud server</string>
+    <string name="channel_calendar">Calendar</string>
+    <string name="channel_calendar_desc">Calendar events and reminders</string>
+    <string name="channel_talk">Talk</string>
+    <string name="channel_talk_desc">Talk messages and mentions</string>
+    <string name="channel_general">General</string>
+    <string name="channel_general_desc">Other Nextcloud notifications</string>
+    <string name="action_mark_as_read">Mark as read</string>
+    <string name="test_notification_title">Nextcloud Hub notification test</string>
+    <string name="test_notification_body">Native notifications are active and open directly inside the Hub.</string>
+
+    <!-- Account & native notifications -->
+    <string name="account_title">Account &amp; Native Notifications</string>
+    <string name="account_subtitle">Authorize once with Login Flow v2, or use an app password. Credentials are encrypted with the Android Keystore.</string>
+    <string name="connect_login_flow">Connect account (Login Flow v2)</string>
+    <string name="connecting_login_flow">Starting Login Flow…</string>
+    <string name="login_flow_waiting">Approve access on your server. This screen updates automatically.</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="login_flow_browser_error">No browser available to open the login page</string>
+    <string name="login_flow_failed">Login Flow failed: %1$s</string>
+    <string name="login_flow_timeout">Login Flow timed out. Try again.</string>
+    <string name="account_connected_as">Connected as %1$s on %2$s</string>
+    <string name="account_not_connected">No account connected</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="test_native_notification">Test native notification</string>
+    <string name="app_password_title">Or connect with an App Password</string>
+    <string name="app_password_subtitle">Create an app password in your server\'s security settings and enter it here.</string>
+    <string name="hint_login_name">Username</string>
+    <string name="hint_app_password">App password</string>
+    <string name="connect_app_password">Connect with App Password</string>
+    <string name="validating_credentials">Validating credentials…</string>
+    <string name="account_invalid_credentials">Invalid username or app password</string>
+    <string name="account_http_error">Server returned HTTP %1$d</string>
+    <string name="account_network_error">Could not validate credentials: %1$s</string>
+    <string name="account_connected_toast">Account connected — native notifications enabled</string>
+    <string name="account_disconnected_toast">Account disconnected</string>
+    <string name="account_missing_fields">Enter a server URL, username and app password</string>
+    <string name="test_notification_toast">Native test notification posted</string>
+    <string name="notification_permission_needed">Grant notification permission to receive alerts</string>
+
+    <!-- Display engine & background sync -->
+    <string name="display_engine_title">Display engine</string>
+    <string name="display_engine_subtitle">Native WebView keeps notifications, recents and deep links inside this app with zero browser chrome.</string>
+    <string name="engine_native">Native WebView</string>
+    <string name="engine_twa">Trusted Web Activity</string>
+    <string name="engine_native_hint">Recommended — zero browser chrome; notifications always open here.</string>
+    <string name="engine_twa_hint">Uses an external browser for display; native OCS notifications still open in the embedded WebView.</string>
+    <string name="sync_title">Background sync interval</string>
+    <string name="sync_subtitle">Native OCS polling for Mail, Calendar, Talk and other notifications.</string>
+    <string name="sync_fast">Fast (1 min)</string>
+    <string name="sync_standard">Standard (15 min)</string>
+    <string name="sync_off">Off</string>
+    <string name="sync_fast_hint">For reliable 1-minute delivery, exempt this app from battery optimization above.</string>
+    <string name="sync_now">Check now</string>
+    <string name="sync_checking">Checking for notifications…</string>
+    <string name="sync_result">Posted %1$d new notification(s)</string>
+    <string name="sync_needs_account">Connect an account first</string>
+
+    <!-- Embedded WebView chrome -->
+    <string name="settings_menu">Hub menu</string>
+    <string name="refresh">Refresh</string>
+    <string name="retry">Retry</string>
+    <string name="web_load_error">Could not load the Hub page</string>
+    <string name="download_started">Download started</string>
 </resources>

@@ -53,4 +53,12 @@ object UrlRules {
         val cleanPath = if (modulePath.startsWith("/")) modulePath else "/$modulePath"
         return origin + cleanPath
     }
+
+    fun notificationsUrl(origin: String): String =
+        "$origin/ocs/v2.php/apps/notifications/api/v2/notifications?format=json"
+
+    fun notificationReadUrl(origin: String, notificationId: String): String =
+        "$origin/ocs/v2.php/apps/notifications/api/v2/notifications/$notificationId"
+
+    fun loginFlowStartUrl(origin: String): String = "$origin/index.php/login/v2"
 }

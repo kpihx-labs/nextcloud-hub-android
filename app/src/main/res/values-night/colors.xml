@@ -28,4 +28,5 @@
     <color name="status_neutral">#CBD5E1</color>
     <color name="status_neutral_container">#2B3648</color>
     <color name="status_on_neutral_container">#E2E8F0</color>
+    <color name="icon_surface_overlay">#263242</color>
 </resources>

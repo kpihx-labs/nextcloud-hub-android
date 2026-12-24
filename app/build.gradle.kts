@@ -97,10 +97,14 @@ dependencies {
     implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.8.0")
     implementation("androidx.browser:browser:1.10.0")
 
-    // Networking & typed JSON (assetlinks.json / status.php)
+    // Networking & typed JSON (assetlinks.json / status.php / OCS API / Login Flow v2)
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
+    // Native notification scheduling & WebView refresh
+    implementation("androidx.work:work-runtime-ktx:2.11.0")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")

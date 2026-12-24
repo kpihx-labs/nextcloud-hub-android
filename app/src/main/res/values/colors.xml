@@ -31,4 +31,5 @@
 
     <color name="icon_blue">#0B6BCB</color>
     <color name="icon_blue_light">#3B96E8</color>
+    <color name="icon_surface_overlay">#E6EEF8</color>
 </resources>

@@ -25,12 +25,8 @@ class LauncherActivity : AppCompatActivity() {
             return
         }
 
-        val explicitUrl = intent.getStringExtra(HubSettings.EXTRA_START_URL)
-        val targetUrl = if (explicitUrl != null && explicitUrl.startsWith("$origin/")) {
-            explicitUrl
-        } else {
-            settings.startUrl()
-        } ?: UrlRules.buildStartUrl(origin, StartModule.DASHBOARD.path)
+        val targetUrl = HubLauncher.resolveTargetUrl(this, intent.getStringExtra(HubSettings.EXTRA_START_URL))
+            ?: UrlRules.buildStartUrl(origin, StartModule.DASHBOARD.path)
 
         val colorParams = CustomTabColorSchemeParams.Builder()
             .setToolbarColor(ContextCompat.getColor(this, R.color.colorPrimary))
@@ -53,5 +49,15 @@ class LauncherActivity : AppCompatActivity() {
         twaLauncher?.destroy()
         twaLauncher = null
         super.onDestroy()
+    }
+
+    companion object {
+        fun intent(context: android.content.Context, targetUrl: String): android.content.Intent =
+            android.content.Intent(context, LauncherActivity::class.java)
+                .putExtra(HubSettings.EXTRA_START_URL, targetUrl)
+                .addFlags(
+                    android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                        android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP
+                )
     }
 }
