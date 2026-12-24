@@ -56,7 +56,8 @@ object ServerVerifier {
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parseVersionString(body: String): String? = runCatching {
-        json.parseToJsonElement(body).jsonObject["versionString"]
+        val obj = json.parseToJsonElement(body).jsonObject
+        (obj["versionstring"] ?: obj["versionString"] ?: obj["version"])
             ?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotBlank() }
     }.getOrNull()
 

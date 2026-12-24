@@ -12,8 +12,10 @@ class ServerVerifierTest {
 
     @Test
     fun parsesNextcloudStatus() {
-        val body = """{"installed":true,"version":"31.0.2.1","versionString":"31.0.2","edition":""}"""
+        val body = """{"installed":true,"version":"31.0.2.1","versionstring":"31.0.2","edition":""}"""
+        val camelBody = """{"installed":true,"version":"31.0.2.1","versionString":"31.0.2","edition":""}"""
         assertEquals("31.0.2", ServerVerifier.parseVersionString(body))
+        assertEquals("31.0.2", ServerVerifier.parseVersionString(camelBody))
         assertEquals(null, ServerVerifier.parseVersionString("{}"))
         assertEquals(null, ServerVerifier.parseVersionString("not json"))
     }
