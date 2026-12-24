@@ -54,13 +54,14 @@ enum class DisplayEngine(val value: String) {
 }
 
 enum class SyncInterval(val value: String, val minutes: Long) {
+    REALTIME("realtime", 0),
     FAST("fast", 1),
     STANDARD("standard", 15),
     OFF("off", 0);
 
     companion object {
         fun from(value: String?): SyncInterval =
-            entries.firstOrNull { it.value == value } ?: STANDARD
+            entries.firstOrNull { it.value == value } ?: REALTIME
     }
 }
 
@@ -91,7 +92,7 @@ class HubSettings private constructor(private val prefs: SharedPreferences) {
         set(value) { prefs.edit().putString(KEY_DISPLAY_ENGINE, value.value).apply() }
 
     var syncInterval: SyncInterval
-        get() = SyncInterval.from(prefs.getString(KEY_SYNC_INTERVAL, SyncInterval.STANDARD.value))
+        get() = SyncInterval.from(prefs.getString(KEY_SYNC_INTERVAL, SyncInterval.REALTIME.value))
         set(value) { prefs.edit().putString(KEY_SYNC_INTERVAL, value.value).apply() }
 
     val isConfigured: Boolean

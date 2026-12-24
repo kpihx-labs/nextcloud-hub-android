@@ -44,14 +44,17 @@ class LoginFlowActivity : AppCompatActivity() {
         val pollEndpoint = intent.getStringExtra(EXTRA_POLL_ENDPOINT)
         val pollToken = intent.getStringExtra(EXTRA_POLL_TOKEN)
         if (loginUrl == null || pollEndpoint == null || pollToken == null) {
-            finish()
+            finishWithFlush()
             return
         }
 
         binding.loginWebView.settings.javaScriptEnabled = true
         binding.loginWebView.settings.domStorageEnabled = true
         binding.loginWebView.settings.userAgentString = HubUserAgent.mobileChrome()
-        CookieManager.getInstance().setAcceptThirdPartyCookies(binding.loginWebView, true)
+        CookieManager.getInstance().apply {
+            setAcceptCookie(true)
+            setAcceptThirdPartyCookies(binding.loginWebView, true)
+        }
         binding.loginWebView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(
                 view: WebView,
@@ -60,6 +63,10 @@ class LoginFlowActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 binding.loginProgress.isVisible = false
+                if (WebViewSession.shouldInjectRememberMe(url)) {
+                    view?.evaluateJavascript(WebViewSession.REMEMBER_ME_JS, null)
+                }
+                CookieManager.getInstance().flush()
             }
         }
         binding.loginWebView.loadUrl(loginUrl)
@@ -75,9 +82,26 @@ class LoginFlowActivity : AppCompatActivity() {
         startPolling(pollEndpoint, pollToken)
     }
 
+    override fun onPause() {
+        CookieManager.getInstance().flush()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        CookieManager.getInstance().flush()
+        super.onStop()
+    }
+
     override fun onDestroy() {
+        CookieManager.getInstance().flush()
         binding.loginWebView.destroy()
         super.onDestroy()
+    }
+
+    /** Persists the WebView session cookie store before leaving this screen. */
+    private fun finishWithFlush() {
+        CookieManager.getInstance().flush()
+        finish()
     }
 
     private fun startPolling(endpoint: String, token: String) {
@@ -110,12 +134,12 @@ class LoginFlowActivity : AppCompatActivity() {
                                 Toast.LENGTH_LONG
                             ).show()
                             setResult(RESULT_CANCELED)
-                            finish()
+                            finishWithFlush()
                             return@launch
                         }
                         Shortcuts.update(this@LoginFlowActivity)
                         setResult(RESULT_OK)
-                        finish()
+                        finishWithFlush()
                         return@launch
                     }
                     is LoginFlowPollOutcome.Failure -> {
@@ -126,7 +150,7 @@ class LoginFlowActivity : AppCompatActivity() {
                             Toast.LENGTH_LONG
                         ).show()
                         setResult(RESULT_CANCELED)
-                        finish()
+                        finishWithFlush()
                         return@launch
                     }
                 }
@@ -135,7 +159,7 @@ class LoginFlowActivity : AppCompatActivity() {
                 Toast.makeText(this@LoginFlowActivity, R.string.login_flow_timeout, Toast.LENGTH_LONG)
                     .show()
                 setResult(RESULT_CANCELED)
-                finish()
+                finishWithFlush()
             }
         }
     }

@@ -98,6 +98,9 @@
     <string name="channel_talk_desc">Talk messages and mentions</string>
     <string name="channel_general">General</string>
     <string name="channel_general_desc">Other Nextcloud notifications</string>
+    <string name="channel_connection">Instant push connection</string>
+    <string name="channel_connection_desc">Silent connection kept alive for instant notifications</string>
+    <string name="push_foreground_title">Connected for instant notifications</string>
     <string name="action_mark_as_read">Mark as read</string>
     <string name="test_notification_title">Nextcloud Hub notification test</string>
     <string name="test_notification_body">Native notifications are active and open directly inside the Hub.</string>
@@ -140,10 +143,15 @@
     <string name="engine_twa_hint">Uses an external browser for display; native OCS notifications still open in the embedded WebView.</string>
     <string name="sync_title">Background sync interval</string>
     <string name="sync_subtitle">Native OCS polling for Mail, Calendar, Talk and other notifications.</string>
+    <string name="sync_realtime">Instant (Push)</string>
     <string name="sync_fast">Fast (1 min)</string>
     <string name="sync_standard">Standard (15 min)</string>
     <string name="sync_off">Off</string>
+    <string name="sync_realtime_hint">Uses Nextcloud notify_push for sub-second delivery, with a 15-minute safety-net sync.</string>
     <string name="sync_fast_hint">For reliable 1-minute delivery, exempt this app from battery optimization above.</string>
+    <string name="push_active">Instant push active</string>
+    <string name="push_periodic">Periodic sync</string>
+    <string name="push_off">Sync off</string>
     <string name="sync_now">Check now</string>
     <string name="sync_checking">Checking for notifications…</string>
     <string name="sync_result">Posted %1$d new notification(s)</string>

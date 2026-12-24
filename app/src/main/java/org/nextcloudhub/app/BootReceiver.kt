@@ -15,6 +15,9 @@ class BootReceiver : BroadcastReceiver() {
                 if (SecureCredentialStore.load(appContext) != null) {
                     NotificationScheduler.schedule(appContext)
                     NotificationScheduler.scheduleOneShot(appContext)
+                    if (HubSettings.from(appContext).syncInterval == SyncInterval.REALTIME) {
+                        RealtimePushService.start(appContext)
+                    }
                 }
             }
         }

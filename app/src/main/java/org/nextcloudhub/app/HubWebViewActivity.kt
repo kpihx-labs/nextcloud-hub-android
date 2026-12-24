@@ -58,6 +58,7 @@ class HubWebViewActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         settings = HubSettings.from(this)
+        CookieManager.getInstance().setAcceptCookie(true)
         val taskIcon = BitmapFactory.decodeResource(resources, R.mipmap.ic_launcher)
         setTaskDescription(
             ActivityManager.TaskDescription(
@@ -136,6 +137,11 @@ class HubWebViewActivity : AppCompatActivity() {
     override fun onPause() {
         CookieManager.getInstance().flush()
         super.onPause()
+    }
+
+    override fun onStop() {
+        CookieManager.getInstance().flush()
+        super.onStop()
     }
 
     override fun onDestroy() {
@@ -233,6 +239,9 @@ class HubWebViewActivity : AppCompatActivity() {
             override fun onPageFinished(view: WebView, url: String?) {
                 binding.progressBar.isVisible = false
                 binding.swipeRefresh.isRefreshing = false
+                if (WebViewSession.shouldInjectRememberMe(url)) {
+                    view.evaluateJavascript(WebViewSession.REMEMBER_ME_JS, null)
+                }
                 CookieManager.getInstance().flush()
             }
 

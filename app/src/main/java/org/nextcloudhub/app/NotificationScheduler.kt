@@ -25,18 +25,32 @@ object NotificationScheduler {
             return
         }
         val settings = HubSettings.from(appContext)
-        if (settings.syncInterval == SyncInterval.FAST) {
-            scheduleFastAlarm(appContext)
-        } else {
-            cancelFastAlarm(appContext)
+        when (settings.syncInterval) {
+            SyncInterval.REALTIME -> {
+                cancelFastAlarm(appContext)
+                RealtimePushService.start(appContext)
+            }
+            SyncInterval.FAST -> {
+                scheduleFastAlarm(appContext)
+                RealtimePushService.stop(appContext)
+            }
+            SyncInterval.STANDARD, SyncInterval.OFF -> {
+                cancelFastAlarm(appContext)
+                RealtimePushService.stop(appContext)
+            }
         }
-        val periodic = PeriodicWorkRequestBuilder<NotificationSyncWorker>(15, TimeUnit.MINUTES)
-            .build()
-        WorkManager.getInstance(appContext).enqueueUniquePeriodicWork(
-            UNIQUE_PERIODIC,
-            ExistingPeriodicWorkPolicy.UPDATE,
-            periodic
-        )
+        // 15-minute WorkManager safety net stays active alongside instant push.
+        if (settings.syncInterval == SyncInterval.OFF) {
+            WorkManager.getInstance(appContext).cancelUniqueWork(UNIQUE_PERIODIC)
+        } else {
+            val periodic = PeriodicWorkRequestBuilder<NotificationSyncWorker>(15, TimeUnit.MINUTES)
+                .build()
+            WorkManager.getInstance(appContext).enqueueUniquePeriodicWork(
+                UNIQUE_PERIODIC,
+                ExistingPeriodicWorkPolicy.UPDATE,
+                periodic
+            )
+        }
     }
 
     fun scheduleOneShot(context: Context) {
@@ -75,6 +89,7 @@ object NotificationScheduler {
         WorkManager.getInstance(appContext).cancelUniqueWork(UNIQUE_PERIODIC)
         WorkManager.getInstance(appContext).cancelUniqueWork(UNIQUE_ONESHOT)
         cancelFastAlarm(appContext)
+        RealtimePushService.stop(appContext)
     }
 
     private fun fastAlarmPendingIntent(context: Context): PendingIntent {

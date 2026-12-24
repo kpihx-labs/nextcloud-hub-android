@@ -1,6 +1,6 @@
 # Interface Contract
 
-Version: 1.0.0
+Version: 2.1.0
 
 ## 1. Application identity
 | Field | Value |
@@ -54,11 +54,19 @@ Long-press launcher icon yields: Dashboard, Mail, Calendar, Files, Settings.
 - Fallback: launch DAVx5 main activity and copy `https://<host>/remote.php/dav` to the clipboard.
 - When absent: step-by-step setup guide plus `https://f-droid.org/packages/at.bitfire.davdroid/`.
 
-## 6. Signing contract
+## 6. Instant push & session persistence contract (v2.1)
+- Default sync mode: `Instant (Push)` (`SyncInterval.REALTIME`), with optional `Fast (1 min)`, `Standard (15 min)` and `Off`.
+- Discovery: `GET <origin>/ocs/v2.php/cloud/capabilities?format=json` using OCS Basic auth headers; reads `ocs.data.capabilities.notify_push.endpoints.websocket` and requires a `wss://` endpoint.
+- Notify_push protocol: OkHttp WebSocket with 30-second ping interval; text frame 1 = login name, frame 2 = app password; `authenticated` triggers one baseline sync; any frame containing `notify_notification` triggers an immediate OCS sync.
+- Reconnect: exponential backoff 2s, 4s, 8s, 16s, 32s, capped at 60s, plus immediate reconnect via `ConnectivityManager.NetworkCallback`.
+- Foreground service `RealtimePushService` uses `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_DATA_SYNC`, type `dataSync`, and silent low-importance channel `nc_connection`. When notify_push is unavailable, the service stops and the 15-minute WorkManager safety net remains active.
+- WebView cookie persistence: both `LoginFlowActivity` and `HubWebViewActivity` accept cookies/third-party cookies, flush on page finish, pause, stop and login finish, and auto-check `remember_login` on `/login` pages (excluding `/login/v2/grant`). `HubWebViewActivity` uses `launchMode="singleTask"`.
+
+## 7. Signing contract
 - Release signing material is generated locally (`make keystore`) and stored in gitignored `keystore/release.jks` + `keystore.properties`.
 - Keystore type: PKCS12, RSA 4096, SHA256withRSA.
 - APK is verified with `apksigner verify --verbose --print-certs`.
 - The runtime fingerprint shown in-app must equal `keytool -list -v` SHA-256 output for the release keystore.
 
-## 7. License
+## 8. License
 Business Source License 1.1 with a maximum four-year change period, converting to `AGPL-3.0-only`. See `LICENSE`.

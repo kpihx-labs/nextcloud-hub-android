@@ -2,10 +2,12 @@ package org.nextcloudhub.app
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -41,6 +43,25 @@ class SetupActivity : AppCompatActivity() {
     private var fingerprint: String? = null
     private var lastValidatedOrigin: String? = null
     private var busy = false
+
+    private val pushStatusReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            refreshPushStatus()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        registerReceiver(
+            pushStatusReceiver,
+            IntentFilter(RealtimePushService.ACTION_PUSH_STATUS)
+        )
+    }
+
+    override fun onStop() {
+        runCatching { unregisterReceiver(pushStatusReceiver) }
+        super.onStop()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -91,6 +112,8 @@ class SetupActivity : AppCompatActivity() {
         super.onResume()
         refreshPermissionStatus()
         refreshBatteryStatus()
+        refreshSyncHint()
+        refreshPushStatus()
     }
 
     private fun setupServerSection() {
@@ -470,6 +493,7 @@ class SetupActivity : AppCompatActivity() {
         binding.buttonSyncNow.setOnClickListener { checkNow() }
 
         val syncButtons = mapOf(
+            SyncInterval.REALTIME to R.id.buttonSyncRealtime,
             SyncInterval.FAST to R.id.buttonSyncFast,
             SyncInterval.STANDARD to R.id.buttonSyncStandard,
             SyncInterval.OFF to R.id.buttonSyncOff
@@ -478,11 +502,13 @@ class SetupActivity : AppCompatActivity() {
         binding.toggleSync.addOnButtonCheckedListener { _, checkedId, isChecked ->
             if (!isChecked) return@addOnButtonCheckedListener
             settings.syncInterval = SyncInterval.entries.firstOrNull { syncButtons[it] == checkedId }
-                ?: SyncInterval.STANDARD
+                ?: SyncInterval.REALTIME
             refreshSyncHint()
+            refreshPushStatus()
             NotificationScheduler.schedule(this)
         }
         refreshSyncHint()
+        refreshPushStatus()
     }
 
     private fun connectViaLoginFlow() {
@@ -636,13 +662,34 @@ class SetupActivity : AppCompatActivity() {
         binding.buttonDisconnect.isVisible = connected
         binding.buttonTestNotification.isVisible = connected
         binding.buttonConnectLoginFlow.isVisible = !connected
+        refreshPushStatus()
     }
 
     private fun refreshSyncHint() {
-        binding.textSyncHint.setText(
-            if (settings.syncInterval == SyncInterval.FAST) R.string.sync_fast_hint else R.string.sync_title
+        val hintRes = when (settings.syncInterval) {
+            SyncInterval.REALTIME -> R.string.sync_realtime_hint
+            SyncInterval.FAST -> R.string.sync_fast_hint
+            SyncInterval.STANDARD, SyncInterval.OFF -> null
+        }
+        binding.textSyncHint.setText(hintRes ?: R.string.sync_title)
+        binding.textSyncHint.isVisible = hintRes != null
+    }
+
+    private fun refreshPushStatus() {
+        val connected = SecureCredentialStore.load(this) != null
+        binding.textPushStatus.isVisible = connected
+        if (!connected) return
+        val active = settings.syncInterval == SyncInterval.REALTIME &&
+            RealtimePushService.isPushActive
+        val statusRes = when {
+            active -> R.string.push_active
+            settings.syncInterval == SyncInterval.OFF -> R.string.push_off
+            else -> R.string.push_periodic
+        }
+        binding.textPushStatus.setText(statusRes)
+        binding.textPushStatus.setTextColor(
+            color(if (active) R.color.status_ok else R.color.status_neutral)
         )
-        binding.textSyncHint.isVisible = settings.syncInterval == SyncInterval.FAST
     }
 
     private fun showAccountResult(message: String, ok: Boolean) {

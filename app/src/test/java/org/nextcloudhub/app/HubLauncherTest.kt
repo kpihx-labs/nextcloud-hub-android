@@ -20,11 +20,15 @@ class HubLauncherTest {
     }
 
     @Test
-    fun defaultsToEmbeddedWebViewAndStandardSync() {
+    fun defaultsToEmbeddedWebViewAndRealtimeSync() {
         assertEquals(DisplayEngine.NATIVE_WEBVIEW, DisplayEngine.from(null))
         assertEquals(DisplayEngine.NATIVE_WEBVIEW, DisplayEngine.from("unknown"))
         assertEquals(DisplayEngine.TWA, DisplayEngine.from("twa"))
-        assertEquals(SyncInterval.STANDARD, SyncInterval.from(null))
+        assertEquals(SyncInterval.REALTIME, SyncInterval.from(null))
+        assertEquals(SyncInterval.REALTIME, SyncInterval.from("realtime"))
+        assertEquals(SyncInterval.FAST, SyncInterval.from("fast"))
+        assertEquals(SyncInterval.STANDARD, SyncInterval.from("standard"))
+        assertEquals(SyncInterval.OFF, SyncInterval.from("off"))
         assertEquals(1L, SyncInterval.FAST.minutes)
         assertEquals(15L, SyncInterval.STANDARD.minutes)
         assertEquals(0L, SyncInterval.OFF.minutes)
