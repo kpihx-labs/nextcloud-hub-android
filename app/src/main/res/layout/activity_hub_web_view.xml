@@ -2,22 +2,15 @@
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/colorSurface">
 
-    <org.nextcloudhub.app.SmartSwipeRefreshLayout
-        android:id="@+id/swipeRefresh"
+    <WebView
+        android:id="@+id/webView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <WebView
-            android:id="@+id/webView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:overScrollMode="never" />
-
-    </org.nextcloudhub.app.SmartSwipeRefreshLayout>
+        android:layout_height="match_parent" />
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progressBar"
@@ -28,19 +21,6 @@
         app:indicatorColor="@color/colorPrimary"
         app:trackColor="@color/colorPrimaryContainer"
         app:trackThickness="3dp" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/buttonMenu"
-        style="@style/Widget.Material3.Button.IconButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:contentDescription="@string/settings_menu"
-        android:backgroundTint="@color/icon_surface_overlay"
-        android:insetTop="0dp"
-        android:insetBottom="0dp"
-        app:icon="@drawable/ic_shortcut_settings"
-        app:iconTint="@color/colorPrimary" />
 
     <LinearLayout
         android:id="@+id/errorState"

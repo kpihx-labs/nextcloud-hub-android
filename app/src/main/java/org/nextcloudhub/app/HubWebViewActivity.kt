@@ -67,20 +67,19 @@ class HubWebViewActivity : AppCompatActivity() {
                 ContextCompat.getColor(this, R.color.colorPrimary)
             )
         )
-        window.statusBarColor = Color.TRANSPARENT
-        window.navigationBarColor = Color.TRANSPARENT
+        window.statusBarColor = ContextCompat.getColor(this, R.color.colorSurface)
+        window.navigationBarColor = ContextCompat.getColor(this, R.color.colorSurface)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.buttonMenu) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updateLayoutParams<ViewGroup.MarginLayoutParams> {
-                topMargin = bars.top + 8
-                rightMargin = bars.right + 8
-            }
-            insets
-        }
-        ViewCompat.setOnApplyWindowInsetsListener(binding.progressBar) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(top = bars.top)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.rootContainer) { view, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            view.updatePadding(
+                left = bars.left,
+                top = bars.top,
+                right = bars.right,
+                bottom = bars.bottom
+            )
             insets
         }
 
@@ -104,12 +103,10 @@ class HubWebViewActivity : AppCompatActivity() {
             }
 
         configureWebView()
-        binding.swipeRefresh.setOnRefreshListener { binding.webView.reload() }
         binding.buttonRetry.setOnClickListener {
             binding.errorState.isVisible = false
             binding.webView.reload()
         }
-        binding.buttonMenu.setOnClickListener { showMenu() }
 
         val target = HubLauncher.resolveTargetUrl(this, intent?.getStringExtra(EXTRA_START_URL))
         if (target == null) {
@@ -154,31 +151,6 @@ class HubWebViewActivity : AppCompatActivity() {
     private fun navigateTo(url: String) {
         binding.errorState.isVisible = false
         binding.webView.loadUrl(url)
-    }
-
-    private fun showMenu() {
-        val popup = android.widget.PopupMenu(this, binding.buttonMenu)
-        popup.inflate(R.menu.menu_hub)
-        popup.setOnMenuItemClickListener { item ->
-            when (item.itemId) {
-                R.id.actionDashboard -> openModule(StartModule.DASHBOARD.path)
-                R.id.actionMail -> openModule(StartModule.MAIL.path)
-                R.id.actionCalendar -> openModule(StartModule.CALENDAR.path)
-                R.id.actionFiles -> openModule(StartModule.FILES.path)
-                R.id.actionRefresh -> binding.webView.reload()
-                R.id.actionSettings -> startActivity(
-                    Intent(this, SetupActivity::class.java)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-                )
-            }
-            true
-        }
-        popup.show()
-    }
-
-    private fun openModule(path: String) {
-        val origin = UrlRules.normalizeOrigin(settings.serverUrl) ?: return
-        navigateTo(UrlRules.buildStartUrl(origin, path))
     }
 
     private fun configureWebView() {
@@ -238,7 +210,6 @@ class HubWebViewActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView, url: String?) {
                 binding.progressBar.isVisible = false
-                binding.swipeRefresh.isRefreshing = false
                 if (WebViewSession.shouldInjectRememberMe(url)) {
                     view.evaluateJavascript(WebViewSession.REMEMBER_ME_JS, null)
                 }
@@ -252,7 +223,6 @@ class HubWebViewActivity : AppCompatActivity() {
             ) {
                 if (!request.isForMainFrame) return
                 binding.progressBar.isVisible = false
-                binding.swipeRefresh.isRefreshing = false
                 binding.errorState.isVisible = true
             }
         }

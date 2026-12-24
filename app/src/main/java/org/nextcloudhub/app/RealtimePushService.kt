@@ -137,6 +137,7 @@ class RealtimePushService : Service() {
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setOngoing(true)
             .setSilent(true)
+            .setGroup("nc_connection_status")
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
