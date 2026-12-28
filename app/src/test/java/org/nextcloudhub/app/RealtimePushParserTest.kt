@@ -149,4 +149,22 @@ class RealtimePushParserTest {
         assertTrue(WebViewSession.REMEMBER_ME_JS.contains("input#remember_login"))
         assertTrue(WebViewSession.REMEMBER_ME_JS.contains("input[name=\"remember_login\"]"))
     }
+
+    @Test
+    fun foregroundServiceGuardFallsBackCleanlyWhenPromotionThrows() {
+        var fallbackCalls = 0
+        val ok = ForegroundServiceGuard.runStartForeground(
+            promote = { /* succeeds */ },
+            onRejected = { fallbackCalls++ }
+        )
+        assertTrue(ok)
+        assertEquals(0, fallbackCalls)
+
+        val rejected = ForegroundServiceGuard.runStartForeground(
+            promote = { throw IllegalStateException("FGS start rejected by OS") },
+            onRejected = { fallbackCalls++ }
+        )
+        assertFalse(rejected)
+        assertEquals(1, fallbackCalls)
+    }
 }

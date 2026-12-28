@@ -122,3 +122,20 @@ object WebViewSession {
         return lower.contains("/login") && !lower.contains("/login/v2/grant")
     }
 }
+
+/**
+ * Pure guard around Foreground Service promotion so OS quota/start rejections
+ * degrade cleanly to periodic fallback instead of crashing in a restart loop.
+ */
+object ForegroundServiceGuard {
+    fun runStartForeground(
+        promote: () -> Unit,
+        onRejected: () -> Unit
+    ): Boolean = try {
+        promote()
+        true
+    } catch (_: Throwable) {
+        onRejected()
+        false
+    }
+}

@@ -9,6 +9,7 @@ import android.content.pm.ServiceInfo
 import android.net.ConnectivityManager
 import android.net.ConnectivityManager.NetworkCallback
 import android.net.Network
+import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -43,12 +44,29 @@ class RealtimePushService : Service() {
             shutdown()
             return START_NOT_STICKY
         }
-        ServiceCompat.startForeground(
-            this,
-            FOREGROUND_NOTIFICATION_ID,
-            foregroundNotification(),
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        val fgsType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+        } else {
+            0
+        }
+        val promoted = ForegroundServiceGuard.runStartForeground(
+            promote = {
+                ServiceCompat.startForeground(
+                    this,
+                    FOREGROUND_NOTIFICATION_ID,
+                    foregroundNotification(),
+                    fgsType
+                )
+            },
+            onRejected = {
+                NotificationScheduler.scheduleFastAlarm(this)
+                setPushActive(false)
+                stopSelf()
+            }
         )
+        if (!promoted) {
+            return START_NOT_STICKY
+        }
         serviceScope.launch {
             val credentials = SecureCredentialStore.load(this@RealtimePushService)
             if (credentials == null ||
@@ -84,6 +102,11 @@ class RealtimePushService : Service() {
             ).also { it.start() }
         }
         return START_STICKY
+    }
+
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        NotificationScheduler.scheduleFastAlarm(this)
+        shutdown()
     }
 
     override fun onDestroy() {

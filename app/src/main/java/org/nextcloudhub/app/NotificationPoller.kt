@@ -188,7 +188,6 @@ object NotificationPoller {
             )
             .setWhen(notification.timestampMillis ?: System.currentTimeMillis())
             .setShowWhen(true)
-            .setGroup("nc_alerts")
             .addAction(
                 R.drawable.ic_notification_small,
                 context.getString(R.string.action_mark_as_read),
