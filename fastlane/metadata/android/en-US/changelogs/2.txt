@@ -1,0 +1,10 @@
+v2.1.0:
+* Instant notify_push WebSocket alerts with automatic discovery, reconnect
+  backoff, and a 15-minute WorkManager safety net.
+* Persistent WebView session (cookies flushed, "Remember me" auto-checked,
+  singleTask reuse when opening notifications).
+* Special-use dataSync foreground service without the 6-hour Android 15 cap.
+* Full runtime WebView permissions (mic/camera/audio/location/Bluetooth),
+  WebRTC grants, fullscreen video, and authenticated/blob downloads.
+* Dynamic shortcuts capped to 4 plus Settings; clean system-bar/IME insets and
+  separate notification groups; floating menu overlay removed.

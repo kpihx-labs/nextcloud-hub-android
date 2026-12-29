@@ -1,0 +1,29 @@
+Nextcloud Hub is a generic, server-agnostic Android companion for self-hosted
+Nextcloud instances. Enter the HTTPS address of any Nextcloud server on first
+launch, choose a default module, and use a frameless Trusted Web Activity (TWA)
+or persistent WebView experience with native notification support.
+
+No server address is hardcoded. No account, telemetry, Google Play Services, or
+Firebase is required. All dependencies are free and open source, and the app is
+licensed under AGPL-3.0-only.
+
+Features:
+* First-run setup wizard with live /status.php validation and adaptive
+  Material 3 light/dark theme
+* Default start module selection: Dashboard, Mail, Calendar, Files, Talk,
+  Notes, or a custom path
+* On-device /.well-known/assetlinks.json snippet generator, SHA-256 signing
+  certificate fingerprint, and one-tap Verified TWA / Custom Tab diagnostics
+* Instant push notifications via auto-discovered notify_push WebSocket with
+  backoff reconnect, network-restore reconnect, and WorkManager safety net;
+  graceful periodic polling fallback on servers without notify_push
+* Persistent WebView session with cookie flushing and "Remember me" support
+* Notification permission and battery-optimization status with one-tap actions
+* Dynamic launcher shortcuts for Dashboard, Mail, Calendar, Files, and Settings
+  plus the nextcloudhub://settings deep link
+* DAVx5 integration for CalDAV/CardDAV (detects at.bitfire.davdroid and opens
+  davx5://<host>/remote.php/dav, or shows an F-Droid setup guide)
+
+Sources, signed releases, and issue tracker:
+https://github.com/kpihx-labs/nextcloud-hub-android
+Mirror: https://gitlab.com/kpihx-labs/nextcloud-hub-android

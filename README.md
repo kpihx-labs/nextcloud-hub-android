@@ -3,6 +3,18 @@
 A generic, server-agnostic Android Trusted Web Activity (TWA) companion for self-hosted Nextcloud instances. Configure **any** HTTPS Nextcloud server on first launch, pick a default module, and get a frameless app experience plus native notification delegation, dynamic shortcuts, on-device asset-links diagnostics, and DAVx5 integration.
 
 Application ID: `org.nextcloudhub.app`
+License: **AGPL-3.0-only**
+
+## Installation
+
+Signed release APKs are published on [GitHub Releases](https://github.com/kpihx-labs/nextcloud-hub-android/releases) with a `SHA256SUMS` checksum file. Verify the download with `sha256sum -c SHA256SUMS` before installing.
+
+- **Obtainium**: add the source `https://github.com/kpihx-labs/nextcloud-hub-android` (GitHub Releases), select the `Nextcloud Hub` app, and enable automatic updates. Obtainium tracks the signed `nextcloud-hub-v*.apk` asset on each release.
+- **IzzyOnDroid**: install from the [IzzyOnDroid F-Droid repository](https://apt.izzysoft.de/fdroid/index/apk/org.nextcloudhub.app) once inclusion is published (see the inclusion request in `IzzyOnDroid/repo`).
+- **F-Droid**: inclusion is prepared in `docs/fdroid-org.nextcloudhub.app.yml` for submission to [fdroiddata](https://gitlab.com/fdroid/fdroiddata); until included, use GitHub Releases or Obtainium.
+- **Manual**: download `nextcloud-hub-v2.1.0.apk` from the [v2.1.0 release](https://github.com/kpihx-labs/nextcloud-hub-android/releases/tag/v2.1.0) and install it on Android 8.0 (API 26) or newer.
+
+All runtime dependencies are free and open source (AndroidX, Material Components, Android Browser Helper, OkHttp, Kotlinx). There are **no Google Play Services or Firebase dependencies**; no tracking, telemetry, or hardcoded server addresses.
 
 ## Features
 
@@ -152,4 +164,6 @@ Long-press the launcher icon for **Dashboard**, **Mail**, **Calendar**, **Files*
 
 ## License
 
-Business Source License 1.1, converting to **AGPL-3.0-only** no later than four years after first distribution. See [LICENSE](LICENSE) and [CONTRACT.md](CONTRACT.md).
+Licensed under **AGPL-3.0-only** (GNU Affero General Public License, version 3 only). See [LICENSE](LICENSE) for the full license text and [CONTRACT.md](CONTRACT.md) for the interface contract.
+
+Source code, issue tracker, and signed releases: <https://github.com/kpihx-labs/nextcloud-hub-android> (mirror: <https://gitlab.com/kpihx-labs/nextcloud-hub-android>).

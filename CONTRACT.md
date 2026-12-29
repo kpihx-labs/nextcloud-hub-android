@@ -69,4 +69,4 @@ Long-press launcher icon yields: Dashboard, Mail, Calendar, Files, Settings.
 - The runtime fingerprint shown in-app must equal `keytool -list -v` SHA-256 output for the release keystore.
 
 ## 8. License
-Business Source License 1.1 with a maximum four-year change period, converting to `AGPL-3.0-only`. See `LICENSE`.
+`AGPL-3.0-only` (GNU Affero General Public License, version 3 only). See `LICENSE`.
