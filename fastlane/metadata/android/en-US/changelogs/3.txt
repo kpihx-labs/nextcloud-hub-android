@@ -1,0 +1,7 @@
+v2.2.0:
+* New sovereign cloud.svg 2-token adaptive launcher icon: obsidian D1
+  background with white line art and amber accent, L1 Brume light variant,
+  plus matching monochrome and notification icons.
+* Material 3 theme aligned on locked k-ui tokens: D1 Obsidienne (dark, default)
+  and L1 Brume (light), T3 Net contrast, 4dp/8dp radii, zero violet/indigo.
+* All em-dashes replaced with standard hyphens across UI copy and docs.

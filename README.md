@@ -12,7 +12,7 @@ Signed release APKs are published on [GitHub Releases](https://github.com/kpihx-
 - **Obtainium**: add the source `https://github.com/kpihx-labs/nextcloud-hub-android` (GitHub Releases), select the `Nextcloud Hub` app, and enable automatic updates. Obtainium tracks the signed `nextcloud-hub-v*.apk` asset on each release.
 - **IzzyOnDroid**: install from the [IzzyOnDroid F-Droid repository](https://apt.izzysoft.de/fdroid/index/apk/org.nextcloudhub.app) once inclusion is published (see the inclusion request in `IzzyOnDroid/repo`).
 - **F-Droid**: inclusion is prepared in `docs/fdroid-org.nextcloudhub.app.yml` for submission to [fdroiddata](https://gitlab.com/fdroid/fdroiddata); until included, use GitHub Releases or Obtainium.
-- **Manual**: download `nextcloud-hub-v2.1.0.apk` from the [v2.1.0 release](https://github.com/kpihx-labs/nextcloud-hub-android/releases/tag/v2.1.0) and install it on Android 8.0 (API 26) or newer.
+- **Manual**: download `nextcloud-hub-v2.2.0.apk` from the [v2.2.0 release](https://github.com/kpihx-labs/nextcloud-hub-android/releases/tag/v2.2.0) and install it on Android 8.0 (API 26) or newer.
 
 All runtime dependencies are free and open source (AndroidX, Material Components, Android Browser Helper, OkHttp, Kotlinx). There are **no Google Play Services or Firebase dependencies**; no tracking, telemetry, or hardcoded server addresses.
 
