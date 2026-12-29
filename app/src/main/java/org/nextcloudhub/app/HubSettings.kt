@@ -29,7 +29,7 @@ enum class ThemeMode(val value: String, val nightMode: Int) {
     DARK("dark", AppCompatDelegate.MODE_NIGHT_YES);
 
     companion object {
-        fun from(value: String?): ThemeMode = entries.firstOrNull { it.value == value } ?: SYSTEM
+        fun from(value: String?): ThemeMode = entries.firstOrNull { it.value == value } ?: DARK
     }
 }
 

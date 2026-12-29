@@ -25,7 +25,7 @@ object HubLauncher {
             ?: UrlRules.buildStartUrl(origin, StartModule.DASHBOARD.path)
     }
 
-    /** Notification taps always open this app's native WebView — never a browser. */
+    /** Notification taps always open this app's native WebView, never a browser. */
     fun notificationIntent(context: Context, targetUrl: String): Intent =
         HubWebViewActivity.intent(context, targetUrl)
 

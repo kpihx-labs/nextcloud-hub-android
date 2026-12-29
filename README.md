@@ -18,17 +18,17 @@ All runtime dependencies are free and open source (AndroidX, Material Components
 
 ## Features
 
-- **Material 3 setup wizard & settings** — adaptive light/dark theme, live `/status.php` validation (HTTPS + `versionString`), default start module selection (Dashboard, Mail, Calendar, Files, Talk, Notes, or custom path).
+- **Material 3 setup wizard & settings** - adaptive light/dark theme, live `/status.php` validation (HTTPS + `versionString`), default start module selection (Dashboard, Mail, Calendar, Files, Talk, Notes, or custom path).
 - **Live prerequisites & server diagnostics**
   - Computes this APK's SHA-256 signing certificate fingerprint at runtime.
   - Generates the exact `/.well-known/assetlinks.json` snippet with one-tap Copy and live Verify (green **Verified TWA** vs amber **Custom Tab fallback**).
   - Shows `POST_NOTIFICATIONS` and Doze/battery-optimization whitelist status with one-tap action buttons.
   - Expandable WebPush & Mail server prerequisites guide.
-- **Native DAVx5 integration** — detects `at.bitfire.davdroid`, launches `davx5://<host>/remote.php/dav` with graceful fallback, or shows an install guide with an F-Droid link.
-- **TWA launcher with notification delegation** — powered by `androidbrowserhelper` (`TwaLauncher`, `DelegationService`, `NotificationPermissionRequestActivity`).
-- **Dynamic shortcuts** — long-press the app icon for Dashboard, Mail, Calendar, Files, and Settings. Settings always reopens the configuration screen; `nextcloudhub://settings` also opens it directly.
-- **Instant push notifications (v2.1)** — auto-discovers `notify_push` from the OCS capabilities endpoint and keeps a silent `dataSync` foreground WebSocket connection for sub-second native alerts, with exponential-backoff reconnect, immediate network-restore reconnect and a 15-minute WorkManager safety net. Servers without `notify_push` gracefully fall back to periodic polling.
-- **Permanent WebView session (v2.1)** — cookies are explicitly enabled and flushed across lifecycle transitions, and the Nextcloud "Remember me" checkbox is auto-checked on login pages so a single sign-in survives app restarts. `singleTask` launch mode reuses the existing Hub WebView when opening notifications.
+- **Native DAVx5 integration** - detects `at.bitfire.davdroid`, launches `davx5://<host>/remote.php/dav` with graceful fallback, or shows an install guide with an F-Droid link.
+- **TWA launcher with notification delegation** - powered by `androidbrowserhelper` (`TwaLauncher`, `DelegationService`, `NotificationPermissionRequestActivity`).
+- **Dynamic shortcuts** - long-press the app icon for Dashboard, Mail, Calendar, Files, and Settings. Settings always reopens the configuration screen; `nextcloudhub://settings` also opens it directly.
+- **Instant push notifications (v2.1)** - auto-discovers `notify_push` from the OCS capabilities endpoint and keeps a silent `dataSync` foreground WebSocket connection for sub-second native alerts, with exponential-backoff reconnect, immediate network-restore reconnect and a 15-minute WorkManager safety net. Servers without `notify_push` gracefully fall back to periodic polling.
+- **Permanent WebView session (v2.1)** - cookies are explicitly enabled and flushed across lifecycle transitions, and the Nextcloud "Remember me" checkbox is auto-checked on login pages so a single sign-in survives app restarts. `singleTask` launch mode reuses the existing Hub WebView when opening notifications.
 
 ## Requirements
 

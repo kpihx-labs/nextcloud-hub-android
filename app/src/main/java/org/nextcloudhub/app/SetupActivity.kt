@@ -99,10 +99,10 @@ class SetupActivity : AppCompatActivity() {
         setupAppearanceSection()
 
         fingerprint = CertificateFingerprint.current(this)
-        binding.textFingerprint.text = fingerprint ?: "—"
+        binding.textFingerprint.text = fingerprint ?: "-"
         binding.textSnippet.text = fingerprint?.let {
             AssetLinks.buildSnippet(packageName, it)
-        } ?: "—"
+        } ?: "-"
 
         refreshPermissionStatus()
         refreshBatteryStatus()
@@ -401,7 +401,7 @@ class SetupActivity : AppCompatActivity() {
         binding.davMissingActions.isVisible = !installed
         binding.textDavEndpoint.text = currentOriginForUi()?.let {
             UrlRules.davEndpoint(it)
-        } ?: "—"
+        } ?: "-"
     }
 
     private fun currentOriginForUi(): String? =
@@ -460,7 +460,7 @@ class SetupActivity : AppCompatActivity() {
     }
 
     private fun copy(text: String) {
-        if (text.isBlank() || text == "—") return
+        if (text.isBlank() || text == "-") return
         val clipboard = ContextCompat.getSystemService(this, ClipboardManager::class.java)
             ?: return
         clipboard.setPrimaryClip(ClipData.newPlainText("Nextcloud Hub", text))

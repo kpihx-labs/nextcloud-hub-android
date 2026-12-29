@@ -41,8 +41,8 @@
     <string name="copied">Copied to clipboard</string>
     <string name="verify">Verify</string>
     <string name="verifying">Verifying…</string>
-    <string name="verified_twa">Verified — Trusted Web Activity (frameless)</string>
-    <string name="fallback_cct">Not verified — Custom Tab fallback</string>
+    <string name="verified_twa">Verified - Trusted Web Activity (frameless)</string>
+    <string name="fallback_cct">Not verified - Custom Tab fallback</string>
     <string name="verify_hint">Enter a server URL and tap Verify to check its asset links.</string>
     <string name="verify_error_format">Invalid JSON in assetlinks.json: %1$s</string>
     <string name="verify_error_http">HTTP %1$d while fetching assetlinks.json</string>
@@ -65,7 +65,7 @@
 
     <!-- Prerequisites guide -->
     <string name="prereqs_title">Server WebPush &amp; Mail prerequisites</string>
-    <string name="prereqs_body">Enable WebPush in Nextcloud so browser notifications can be delegated to this app, and enable the Mail notifier for new-message alerts.\n\n• webpush_enabled — turns on the server push backend.\n• webpush_browsers_enabled — enables WebPush for browser/service-worker clients.\n• Service-worker background patch — the service worker handling push and notificationclick events must be served over HTTPS with the right scope, must not be stripped by CSP, and must not be aggressively cached by your reverse proxy.\n• mail_notifier — enables the Mail app notifier so new mail triggers push messages.\n\nExample commands (adjust to your Nextcloud version):\n\nocc config:system:set webpush_enabled --value=true --type=boolean\nocc config:system:set webpush_browsers_enabled --value=true --type=boolean\nocc config:app:set mail mail_notifier --value=true</string>
+    <string name="prereqs_body">Enable WebPush in Nextcloud so browser notifications can be delegated to this app, and enable the Mail notifier for new-message alerts.\n\n• webpush_enabled - turns on the server push backend.\n• webpush_browsers_enabled - enables WebPush for browser/service-worker clients.\n• Service-worker background patch - the service worker handling push and notificationclick events must be served over HTTPS with the right scope, must not be stripped by CSP, and must not be aggressively cached by your reverse proxy.\n• mail_notifier - enables the Mail app notifier so new mail triggers push messages.\n\nExample commands (adjust to your Nextcloud version):\n\nocc config:system:set webpush_enabled --value=true --type=boolean\nocc config:system:set webpush_browsers_enabled --value=true --type=boolean\nocc config:app:set mail mail_notifier --value=true</string>
 
     <!-- DAVx5 -->
     <string name="davx5_title">Calendar &amp; contacts (DAVx5)</string>
@@ -128,7 +128,7 @@
     <string name="account_invalid_credentials">Invalid username or app password</string>
     <string name="account_http_error">Server returned HTTP %1$d</string>
     <string name="account_network_error">Could not validate credentials: %1$s</string>
-    <string name="account_connected_toast">Account connected — native notifications enabled</string>
+    <string name="account_connected_toast">Account connected - native notifications enabled</string>
     <string name="account_disconnected_toast">Account disconnected</string>
     <string name="account_missing_fields">Enter a server URL, username and app password</string>
     <string name="test_notification_toast">Native test notification posted</string>
@@ -139,7 +139,7 @@
     <string name="display_engine_subtitle">Native WebView keeps notifications, recents and deep links inside this app with zero browser chrome.</string>
     <string name="engine_native">Native WebView</string>
     <string name="engine_twa">Trusted Web Activity</string>
-    <string name="engine_native_hint">Recommended — zero browser chrome; notifications always open here.</string>
+    <string name="engine_native_hint">Recommended - zero browser chrome; notifications always open here.</string>
     <string name="engine_twa_hint">Uses an external browser for display; native OCS notifications still open in the embedded WebView.</string>
     <string name="sync_title">Background sync interval</string>
     <string name="sync_subtitle">Native OCS polling for Mail, Calendar, Talk and other notifications.</string>

@@ -1,18 +1,22 @@
 <resources>
-    <!-- Material 3 light color roles -->
-    <color name="colorPrimary">#0B6BCB</color>
+    <!-- L1 Brume surface gradient -->
+    <color name="surface_gradient_start">#F4F9FC</color>
+    <color name="surface_gradient_end">#E2EFF7</color>
+
+    <!-- Material 3 light color roles (L1 Brume, T3 Net) -->
+    <color name="colorPrimary">#1D6F96</color>
     <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorPrimaryContainer">#D7E8FF</color>
-    <color name="colorOnPrimaryContainer">#00254C</color>
-    <color name="colorSecondary">#3B678F</color>
-    <color name="colorOnSecondary">#FFFFFF</color>
-    <color name="colorSecondaryContainer">#DCE6F2</color>
-    <color name="colorOnSecondaryContainer">#172E43</color>
-    <color name="colorSurface">#FAFCFF</color>
-    <color name="colorOnSurface">#111827</color>
-    <color name="colorSurfaceVariant">#EEF2F7</color>
-    <color name="colorOnSurfaceVariant">#435061</color>
-    <color name="colorOutline">#74839A</color>
+    <color name="colorPrimaryContainer">#CDE1EE</color>
+    <color name="colorOnPrimaryContainer">#050C12</color>
+    <color name="colorSecondary">#152A3A</color>
+    <color name="colorOnSecondary">#F4F9FC</color>
+    <color name="colorSecondaryContainer">#E2EFF7</color>
+    <color name="colorOnSecondaryContainer">#050C12</color>
+    <color name="colorSurface">#F4F9FC</color>
+    <color name="colorOnSurface">#050C12</color>
+    <color name="colorSurfaceVariant">#E2EFF7</color>
+    <color name="colorOnSurfaceVariant">#152A3A</color>
+    <color name="colorOutline">#428AB0</color>
     <color name="colorError">#B3261E</color>
     <color name="colorOnError">#FFFFFF</color>
     <color name="colorErrorContainer">#F9DEDC</color>
@@ -25,11 +29,13 @@
     <color name="status_warn">#9A5B00</color>
     <color name="status_warn_container">#FEF3C7</color>
     <color name="status_on_warn_container">#4A2B00</color>
-    <color name="status_neutral">#475569</color>
-    <color name="status_neutral_container">#E2E8F0</color>
-    <color name="status_on_neutral_container">#1E293B</color>
+    <color name="status_neutral">#152A3A</color>
+    <color name="status_neutral_container">#E2EFF7</color>
+    <color name="status_on_neutral_container">#050C12</color>
 
-    <color name="icon_blue">#0B6BCB</color>
-    <color name="icon_blue_light">#3B96E8</color>
-    <color name="icon_surface_overlay">#E6EEF8</color>
+    <!-- Adaptive launcher icon (L1 Brume) -->
+    <color name="ic_launcher_bg_start">#F4F9FC</color>
+    <color name="ic_launcher_bg_end">#E2EFF7</color>
+    <color name="ic_launcher_ink">#050C12</color>
+    <color name="ic_launcher_accent">#1D6F96</color>
 </resources>

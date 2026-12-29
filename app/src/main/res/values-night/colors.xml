@@ -1,18 +1,22 @@
 <resources>
-    <!-- Material 3 dark color roles -->
-    <color name="colorPrimary">#8CBEFF</color>
-    <color name="colorOnPrimary">#00315E</color>
-    <color name="colorPrimaryContainer">#0A477F</color>
-    <color name="colorOnPrimaryContainer">#D7E8FF</color>
-    <color name="colorSecondary">#A5C8EE</color>
-    <color name="colorOnSecondary">#14314A</color>
-    <color name="colorSecondaryContainer">#2B4761</color>
-    <color name="colorOnSecondaryContainer">#DCE6F2</color>
-    <color name="colorSurface">#11161F</color>
-    <color name="colorOnSurface">#E4E8F0</color>
-    <color name="colorSurfaceVariant">#1E2734</color>
-    <color name="colorOnSurfaceVariant">#B4C0D0</color>
-    <color name="colorOutline">#7F8DA0</color>
+    <!-- D1 Obsidienne surface gradient -->
+    <color name="surface_gradient_start">#040405</color>
+    <color name="surface_gradient_end">#0E0E11</color>
+
+    <!-- Material 3 dark color roles (D1 Obsidienne, T3 Net) -->
+    <color name="colorPrimary">#D4A15E</color>
+    <color name="colorOnPrimary">#040405</color>
+    <color name="colorPrimaryContainer">#0E0E11</color>
+    <color name="colorOnPrimaryContainer">#D4A15E</color>
+    <color name="colorSecondary">#DCDCE4</color>
+    <color name="colorOnSecondary">#040405</color>
+    <color name="colorSecondaryContainer">#0E0E11</color>
+    <color name="colorOnSecondaryContainer">#DCDCE4</color>
+    <color name="colorSurface">#040405</color>
+    <color name="colorOnSurface">#FFFFFF</color>
+    <color name="colorSurfaceVariant">#0E0E11</color>
+    <color name="colorOnSurfaceVariant">#DCDCE4</color>
+    <color name="colorOutline">#DCDCE4</color>
     <color name="colorError">#F2B8B5</color>
     <color name="colorOnError">#601410</color>
     <color name="colorErrorContainer">#8C1D18</color>
@@ -22,11 +26,16 @@
     <color name="status_ok">#6EE7A8</color>
     <color name="status_ok_container">#123B28</color>
     <color name="status_on_ok_container">#C9F6DC</color>
-    <color name="status_warn">#FCD34D</color>
-    <color name="status_warn_container">#4A3200</color>
-    <color name="status_on_warn_container">#FEF0C0</color>
-    <color name="status_neutral">#CBD5E1</color>
-    <color name="status_neutral_container">#2B3648</color>
-    <color name="status_on_neutral_container">#E2E8F0</color>
-    <color name="icon_surface_overlay">#263242</color>
+    <color name="status_warn">#D4A15E</color>
+    <color name="status_warn_container">#0E0E11</color>
+    <color name="status_on_warn_container">#D4A15E</color>
+    <color name="status_neutral">#DCDCE4</color>
+    <color name="status_neutral_container">#0E0E11</color>
+    <color name="status_on_neutral_container">#DCDCE4</color>
+
+    <!-- Adaptive launcher icon (D1 Obsidienne) -->
+    <color name="ic_launcher_bg_start">#040405</color>
+    <color name="ic_launcher_bg_end">#0E0E11</color>
+    <color name="ic_launcher_ink">#FFFFFF</color>
+    <color name="ic_launcher_accent">#D4A15E</color>
 </resources>
